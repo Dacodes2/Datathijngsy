@@ -109,7 +109,9 @@ const server = http.createServer(async (req, res) => {
     }
 
     // PROXY /csgo-prices
-    if (req.method === 'GET' && url.pathname === '/csgo-prices') {
+    // Note: Some hosting providers (like Render) might strip the path if not configured correctly,
+    // or the URL parsing logic above might be sensitive to trailing slashes.
+    if (req.method === 'GET' && (url.pathname === '/csgo-prices' || url.pathname === '/csgo-prices/')) {
         const apiKey = key; // Reusing the 'key' param from URL
         if (!apiKey) {
             res.statusCode = 400;

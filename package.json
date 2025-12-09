@@ -1,0 +1,12 @@
+{
+  "name": "csgo-case-simulator-tools",
+  "version": "1.0.0",
+  "description": "Tools for fetching CSGO skin data",
+  "main": "scripts/fetch_prices.js",
+  "scripts": {
+    "fetch": "node scripts/fetch_prices.js"
+  },
+  "keywords": ["csgo", "roblox", "api"],
+  "author": "",
+  "license": "ISC"
+}

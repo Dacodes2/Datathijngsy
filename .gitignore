@@ -1,0 +1,13 @@
+# Project place file
+/CSGO API.rbxlx
+
+# Roblox Studio lock files
+/*.rbxlx.lock
+/*.rbxl.lock
+
+sourcemap.json
+
+# Node modules & Local DB
+node_modules/
+custom_db/node_modules/
+custom_db/database.json

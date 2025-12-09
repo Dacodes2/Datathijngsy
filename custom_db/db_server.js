@@ -108,6 +108,33 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
+    // PROXY /csgo-prices
+    if (req.method === 'GET' && url.pathname === '/csgo-prices') {
+        const apiKey = key; // Reusing the 'key' param from URL
+        if (!apiKey) {
+            res.statusCode = 400;
+            return res.end(JSON.stringify({ error: 'Missing API key' }));
+        }
+
+        console.log("Proxying request to csgoskins.gg...");
+        try {
+            const apiRes = await fetch("https://csgoskins.gg/api/v1/prices", {
+                headers: {
+                    "Authorization": `Bearer ${apiKey}`,
+                    "Content-Type": "application/json"
+                }
+            });
+
+            const data = await apiRes.json();
+            res.statusCode = apiRes.status;
+            return res.end(JSON.stringify(data));
+        } catch (e) {
+            console.error("Proxy Error:", e);
+            res.statusCode = 500;
+            return res.end(JSON.stringify({ error: 'Proxy Request Failed' }));
+        }
+    }
+
     res.statusCode = 404;
     res.end(JSON.stringify({ error: 'Endpoint not found' }));
 });
